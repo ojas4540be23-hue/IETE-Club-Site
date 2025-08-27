@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IETE Club Enrollment</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            background-color: #0d1a2f;
+        }
+
+        .hero-section {
+            background-image: url('bg.jpg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Overlay to make text readable */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .logo {
+            width: 250px; 
+            margin-bottom: 30px; 
+        }
+        
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+
+        .hero-text p {
+            font-size: 1.2em;
+            margin: 10px 0 30px;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .benefits-list li {
+            font-size: 1.1em;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px 20px;
+            border-radius: 20px;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .benefits-list li:hover {
+            transform: translateY(-5px);
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .enroll-btn {
+            background-color: #007BFF;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .enroll-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+        }
+
+        .modal-content iframe {
+            width: 800px;
+            height: 600px;
+            border: none;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: black;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <img src="logo.png.jpg" alt="IETE Club Logo" class="logo">
+            <div class="hero-text">
+                <h1>Join IETE:</h1>
+                <p>Explore the World of Electronics & Telecommunication</p>
+                <ul class="benefits-list">
+                    <li>Workshops</li>
+                    <li>Seminars</li>
+                    <li>Industry Visits</li>
+                </ul>
+                <a class="enroll-btn" onclick="openFormModal()">Enroll Now</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="enrollModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeFormModal()">&times;</span>
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScA1kyBQVjZe7fGNvOgWW3ySibye1G5ScBxyW_h_ATnyK3_iA/viewform?embedded=true">Loading...</iframe>
+        </div>
+    </div>
+
+    <script>
+        function openFormModal() {
+            document.getElementById('enrollModal').style.display = 'flex';
+        }
+
+        function closeFormModal() {
+            document.getElementById('enrollModal').style.display = 'none';
+        }
+
+        // Close the modal if the user clicks outside of it
+        window.onclick = function(event) {
+            var modal = document.getElementById('enrollModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
